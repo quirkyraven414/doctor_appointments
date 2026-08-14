@@ -1,8 +1,8 @@
 import { Sequelize } from 'sequelize-typescript';
 import { appConfig } from '../config';
-import { User } from '../users/models/user.model';
-import { Book } from '../books/models/book.model';
-import { Borrowing } from '../borrowings/models/borrowing.model';
+import { Doctor } from '../doctors/models/doctor.model';
+import { DoctorSlot } from '../doctor-slots/models/doctor-slot.model';
+import { Booking } from '../bookings/models/booking.model';
 
 export const databaseProviders = [
   {
@@ -18,7 +18,7 @@ export const databaseProviders = [
         logging: appConfig.database.logging ? console.log : false,
       });
 
-      sequelize.addModels([User, Book, Borrowing]);
+      sequelize.addModels([Doctor, DoctorSlot, Booking]);
       await sequelize.sync();
       return sequelize;
     },

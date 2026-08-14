@@ -1,0 +1,13 @@
+{
+  "app": {
+    "port": 3000,
+    "environment": "development"
+  },
+  "database": {
+    "host": "postgres",
+    "port": 5432,
+    "database": "doctor_appointment_dev",
+    "dialect": "postgres",
+    "logging": true
+  }
+}

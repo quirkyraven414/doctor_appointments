@@ -7,7 +7,6 @@
     "assets": [
       {
         "include": "**/*.json",
-        "exclude": "**/tsconfig*.json",
         "watchAssets": true
       }
     ]

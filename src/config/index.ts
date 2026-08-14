@@ -4,23 +4,13 @@ import { SecretConfig } from './secret-config.interface';
 
 type AppConfig = PublicConfig & SecretConfig;
 
-const environment = process.env.NODE_ENV || 'local';
+const isDocker = process.env.DOCKER === 'true';
 
 let publicConfig: PublicConfig;
-
-switch (environment) {
-  case 'production':
-    publicConfig = require('./production-config.json');
-    break;
-  case 'staging':
-    publicConfig = require('./staging-config.json');
-    break;
-  case 'development':
-    publicConfig = require('./development-config.json');
-    break;
-  default:
-    publicConfig = require('./local-config.json');
-    break;
+if (isDocker) {
+  publicConfig = require('./docker-config.json');
+} else {
+  publicConfig = require('./development-config.json');
 }
 
 const secretConfig: SecretConfig = require('./secrets/config.json');

@@ -1,14 +1,14 @@
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { DatabaseModule } from './database/database.module';
-import { UsersModule } from './users/users.module';
-import { BooksModule } from './books/books.module';
-import { BorrowingsModule } from './borrowings/borrowings.module';
+import { DoctorsModule } from './doctors/doctors.module';
+import { DoctorSlotsModule } from './doctor-slots/doctor-slots.module';
+import { BookingsModule } from './bookings/bookings.module';
 import { GlobalExceptionFilter } from './common/filters/global-exception.filter';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
 
 @Module({
-  imports: [DatabaseModule, UsersModule, BooksModule, BorrowingsModule],
+  imports: [DatabaseModule, DoctorsModule, DoctorSlotsModule, BookingsModule],
   providers: [
     {
       provide: APP_FILTER,
