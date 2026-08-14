@@ -1,0 +1,7 @@
+export const BUSINESS_CONSTANTS = {
+  HEADER_USER_ID: 'userid',
+  DEFAULT_PAGE_SIZE: 10,
+  MAX_PAGE_SIZE: 100,
+  MIN_AVAILABLE_COPIES: 0,
+  MIN_TOTAL_COPIES: 1,
+} as const;
